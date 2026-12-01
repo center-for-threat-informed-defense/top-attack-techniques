@@ -11,8 +11,8 @@ const OUTPUT_DIR = path.join(BASE_DIR, "output");
 const JOBS_DIR = path.join(OUTPUT_DIR, "jobs");
 const MANIFEST = path.join(BASE_DIR, "data", "report_manifest.json");
 
-const START_INDEX = 405; 
-const BATCH_SIZE = 200;
+const START_INDEX = 1605; 
+const BATCH_SIZE = 152;
 const POLL_INTERVAL_MS = 10000;
 const MAX_WAIT_MS = 20 * 60 * 1000;
 
@@ -182,6 +182,16 @@ async function processReport(report, index) {
 
   let record = loadRecord(id);
 
+  if (
+  record &&
+  record.status === "failed" &&
+  record.error_code === "provider_auth_failed" &&
+  !record.output_file
+) {
+  console.log("  Retrying previous authentication failure.");
+  record = null;
+}
+
   if (!record) {
     record = importExistingJob(report);
 
@@ -274,16 +284,25 @@ async function main() {
       };
 
       record.last_error = error.message;
-      record.last_error_at = new Date().toISOString();
+record.last_error_at = new Date().toISOString();
 
-      saveRecord(record);
+saveRecord(record);
+
+if (
+  record.error_code === "provider_auth_failed" ||
+  error.message.includes("provider_auth_failed")
+) {
+  console.error("Authentication failed. Stopping batch.");
+  process.exitCode = 1;
+  break;
+}
     }
   }
 
   console.log("\n=== BATCH SUMMARY ===");
   console.log("Successful:", successful);
   console.log("Failed or incomplete:", failed);
-  console.log("Total attempted:", batch.length);
+  console.log("Total attempted:", successful + failed);
   console.log("Output folder:", OUTPUT_DIR);
 }
 
