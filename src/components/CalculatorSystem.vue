@@ -56,43 +56,58 @@ export default defineComponent({
                 network: `
                     <p>
                         Continuous observation of network traffic, device health, and protocol activity to detect
-                        malicious traffic, lateral movement attempts, command-and-control (C2) communications,
-                        and policy violations 
+                        malicious traffic, lateral movement attempts, command and control (C2) communications,
+                        and policy violations
                     </p>
                     <p>
                         Rubric:
                         <ul>
-                            <li>None: No maintained traffic logs.</li>
-                            <li>Low: Basic checks (e.g., ping/ICMP, simple uptime) without detailed metrics or alerting. </li>
+                            <li>None: None.</li>
                             <li>
-                                Medium: Collection of core metrics (latency, bandwidth, error rates) with alerts on
-                                known signatures or threshold breaches; some visualization dashboards.</li>
+                                Low: Basic connectivity checks (ICMP/port probes), flow-level visibility only
+                                (NetFlow, sFlow, IPFIX), and simple threshold alerts on flow volume
+                                (e.g., &gt; "X" sessions from a single source).
+                            </li>
                             <li>
-                                High: Full packet-capture, encrypted-traffic analysis, UEBA (user-entity-behavior
-                                analytics), automated containment (e.g., SDN quarantine) and integration with
-                                threat-intel feeds.
+                                Medium: Full packet capture (PCAP) with baseline traffic classification
+                                (e.g., web, file share, remote desktop).</li>
+                            <li>
+                                High: Enterprise-wide full PCAP with contextualized events that are linked to
+                                Identity &amp; Access Management (IAM) data (user role, MFA status), asset risk
+                                scores (criticality, patch level), and/or active threat intelligence (IOCs,
+                                ATT&amp;CK technique mapping). Real-time stream processing (e.g., Zeek, Suricata,
+                                or proprietary DPI) to produce enriched security events.
                             </li>
                         </ul>
                     </p>
                 `,
                 process: `
                     <p>
-                        Ongoing inspection of host-level processes and services for suspicious behavior such as
+                        Ongoing inspection of host level processes and services for suspicious behavior such as
                         abnormal privilege escalation, unexpected network connections, code injection, or execution of
-                        known malware binaries 
+                        known malware binaries
                     </p>
                     <p>
                         Rubric:
                         <ul>
-                            <li>None: No process visibility; services run unchecked.</li>
-                            <li>Low: Manual review of a few critical processes, occasional log checks. </li>
+                            <li>None: None.</li>
                             <li>
-                                Medium: Automated collection of CPU, memory, I/O for all processes; alerts on unknown
-                                binaries or privilege escalation patterns.
+                                Low: Native host-level audit logs that record process lifecycle events (e.g.,
+                                Linux auditd, macOS OpenBSM, Windows Security Event Log, or comparable kernel-level
+                                audit facilities). Logs collected centrally without any additional enrichment or
+                                analysis.
                             </li>
                             <li>
-                                High: Real-time behavioral baselines, anomaly detection, automatic
-                                isolation/quarantine, and forensic replay of process activity 
+                                Medium: Telemetry agent (e.g., osquery, Falco, or a Sysmon-style sensor) augments
+                                the raw audit data with command-line arguments, file hashes, parent-process
+                                identifiers, and network-socket information. Centralized log aggregation
+                                (e.g., Splunk, ELK, or a SIEM) normalizes Sysmon events.
+                            </li>
+                            <li>
+                                High: Enterprise-wide EDR platform (e.g., Microsoft Defender for Endpoint,
+                                CrowdStrike Falcon, SentinelOne) that ingests data and adds behavioral analytics,
+                                memory scan, and anti-tamper protection. EDR automatically triggers containment
+                                or remediation actions when anomalous behavior is detected.
                             </li>
                         </ul>
                     </p>
@@ -101,21 +116,21 @@ export default defineComponent({
                     <p>
                         The systematic observation of files and directories for changes such as creation, modification,
                         deletion, or access to detect unauthorized edits, configuration drift, and data exfiltration,
-                        and to maintain audit trails of file-system activity. 
+                        and to maintain audit trails of file system activity.
                     </p>
                     <p>
                         Rubric:
                         <ul>
-                            <li>None: No formal file monitoring.</li>
+                            <li>None: None.</li>
                             <li>Low: Periodic manual audits of select files or directories.</li>
                             <li>
                                 Medium: File-integrity monitoring (hashes, ACL changes) on critical assets; alerts on
-                                unauthorized modifications
+                                unauthorized modifications.
                             </li>
                             <li>
                                 High: Continuous, real-time monitoring of the entire file system, immutable audit logs,
-                                tamper-evidence, integration with security information and event management (SIEM) for
-                                automated response; automatic rollback or containment actions
+                                integration with security information and event management (SIEM) for automated
+                                response; automatic rollback and/or containment actions.
                             </li>
                         </ul>
                     </p>
@@ -124,26 +139,25 @@ export default defineComponent({
                     <p>
                         Visibility into cloud-native workloads, APIs, storage buckets, IAM policies, and serverless
                         functions for security-focused events such as unusual API calls, privilege-escalation attempts,
-                        misconfigurations, and exposure of sensitive data 
+                        misconfigurations, and exposure of sensitive data
                     </p>
                     <p>
                         Rubric:
                         <ul>
                             <li>
-                                None: No telemetry from cloud services; reliance on manual console checks. 
+                                None: None.
                             </li>
                             <li>
-                                Low: Simple uptime checks for a few cloud instances; basic health-status dashboards
-                                for VMs
+                                Low: Simple uptime checks for a few cloud instances; basic health status dashboards.
                             </li>
                             <li>
-                                Medium: Cloud-security logs (API activity, IAM changes, configuration rules) collected
-                                and correlated; alerts on anomalous calls or misconfigurations
+                                Medium: Cloud security logs (API activity, IAM changes, configuration rules) are
+                                collected and correlated; alerts on anomalous calls or misconfigurations.
                             </li>
                             <li>
-                                High: Integrated CSP native security services plus third-party SIEM, automated
-                                policy-as-code enforcement, continuous compliance scanning, and threat-intel-driven
-                                response orchestration 
+                                High: Integrated Cloud Service Provider (CSP) native security services plus
+                                third-party SIEM, automated policy-as-code enforcement, continuous compliance
+                                scanning, and threat-intel driven response orchestration.
                             </li>
                         </ul>
                     </p>
@@ -151,26 +165,26 @@ export default defineComponent({
                 hardware: `
                     <p>
                         Surveillance of physical server and endpoint health metrics with tamper-evidence sensors to
-                        guard against hardware-based attacks (e.g., firmware implants, side-channel exploitation) to
-                        ensure the integrity of the trusted computing base. 
+                        guard against hardware-based attacks (e.g., firmware implants, side-channel exploitation)
+                        to ensure the integrity of the trusted computing base.
                     </p>
                     <p>
                         Rubric:
                         <ul>
                             <li>
-                                None: No physical-layer visibility; firmware attacks undetectable
+                                None: None.
                             </li>
                             <li>
                                 Low: Occasional manual checks of temperature or fan speed on select devices.
                             </li>
                             <li>
-                                Medium: Regular polling of hardware sensors (temperature, power, SMART) with
+                                Medium: Regular polling of hardware sensors (temperature, power, etc.) with
                                 threshold alerts for out-of-range values.
                             </li>
                             <li>
                                 High: Formal hardware monitoring processes including firmware integrity
-                                verification, tamper-evidence logging, and automated escalation to incident response
-                                when hardware anomalies align with cyber indicators 
+                                verification, tamper evidence logging, and automated escalation to incident response
+                                when hardware anomalies align with cyber indicators.
                             </li>
                         </ul>
                     </p>
