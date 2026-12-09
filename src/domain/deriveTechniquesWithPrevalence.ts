@@ -1,5 +1,5 @@
 import type { Technique } from "@/data/DataTypes";
-import { calculateCumulativeScore } from "./cumulativeScore";
+import { calculateCumulativeScore } from "./cumulativeScore.ts";
 import type { UploadedPrevalence } from "./importPrevalenceWorkbook";
 
 /**

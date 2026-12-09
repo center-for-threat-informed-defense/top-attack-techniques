@@ -1,6 +1,7 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
 import ExcelJS from "exceljs";
-import { describe, expect, it } from "vitest";
-import { importPrevalenceWorkbook } from "./importPrevalenceWorkbook";
+import { importPrevalenceWorkbook } from "./importPrevalenceWorkbook.ts";
 
 describe("importPrevalenceWorkbook", () => {
   it("converts the first worksheet into prevalence JSON", async () => {
@@ -12,9 +13,7 @@ describe("importPrevalenceWorkbook", () => {
 
     const workbookData = await workbook.xlsx.writeBuffer();
 
-    await expect(
-      importPrevalenceWorkbook(workbookData as ArrayBuffer),
-    ).resolves.toEqual([
+    assert.deepEqual(await importPrevalenceWorkbook(workbookData), [
       { Technique: "T1001", Prevalence: 0.011577 },
       { Technique: "T1003", Prevalence: 0.326998 },
     ]);
