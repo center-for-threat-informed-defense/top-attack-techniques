@@ -30,7 +30,6 @@ import Tree from "primevue/tree";
 import InputText from "primevue/inputtext";
 import type { TreeNode } from "primevue/treenode";
 import { useCalculatorStore } from "../stores/calculator.store";
-import type { FilterKey } from "@/data/DataTypes";
 import nistControlMetadata from "../data/nist_control_metadata.json";
 import cisControlMetadata from "../data/cis_control_metadata.json";
 

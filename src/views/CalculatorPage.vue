@@ -126,7 +126,7 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref } from "vue";
+import { defineComponent } from "vue";
 import { useCalculatorStore } from "../stores/calculator.store";
 import CalculatorFilters from "@/components/CalculatorFilters.vue";
 import CalculatorSystem from "@/components/CalculatorSystem.vue";
