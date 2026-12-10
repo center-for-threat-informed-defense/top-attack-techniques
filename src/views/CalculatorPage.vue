@@ -68,22 +68,8 @@
                                 >
                                     {{ f }}
                                 </a>
-                                <span v-if="index < samplePrevalenceFileNames.length - 1">, </span>
+                                <span v-if="index < templatePrevalenceFileNames.length - 1">, </span>
                             </template>
-                        </p>
-                        <p class="mb-4">
-                            <span class="mr-1 font-bold">Global/Sample Prevalence Data:</span> 
-                            <template v-for="(f, index) in samplePrevalenceFileNames" :key="f">
-                                <a
-                                    class="text-ctid-blue hover:underline"
-                                    :href="getFileUrl(f)"
-                                    :download="f"
-                                >
-                                    {{ f }}
-                                </a>
-                                <span v-if="index < samplePrevalenceFileNames.length - 1">, </span>
-                            </template>
-                            
                         </p>
                         <label
                             for="prevalence-data-upload"
@@ -140,9 +126,6 @@ export default defineComponent({
         return {
             calculatorStore: useCalculatorStore(),
             uploadError: "",
-            samplePrevalenceFileNames: [
-                'sample_prevalence.json', 'sample_prevalence.xlsx'
-            ],
             templatePrevalenceFileNames: [
                 'template_prevalence.json', 'template_prevalence.xlsx'
             ]
