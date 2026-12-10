@@ -98,13 +98,14 @@
                                 <i class="pi pi-times flex items-center text-sm"></i>
                             </button>
                         </p>
-                        <p v-if="uploadError" class="mt-3 text-red-700" role="alert">
-                            {{ uploadError }}
-                        </p>
                     </div>
                 </div>
                 
             </div>
+
+            <p v-if="prevalenceError" class="text-center mb-2 text-red-700" role="alert">
+                {{ prevalenceError }}
+            </p>
         </div>
         <div class="lg:w-2/3 mx-auto">
             <button @click="generateResults" class="btn-primary generate-button" :disabled="loadingGlobalPrevalence">Generate</button>
@@ -126,14 +127,15 @@ export default defineComponent({
     components: { CalculatorFilters, CalculatorSystem, Checkbox, LoadingSpinner },
     setup() {
         const loadingGlobalPrevalence = ref<boolean>(false);
+        const prevalenceError = ref<string>("");
         return {
-            loadingGlobalPrevalence
+            loadingGlobalPrevalence,
+            prevalenceError
         };
     },
     data() {
         return {
             calculatorStore: useCalculatorStore(),
-            uploadError: "",
             templatePrevalenceFileNames: [
                 'template_prevalence.json', 'template_prevalence.xlsx'
             ]
@@ -151,7 +153,7 @@ export default defineComponent({
         async selectPrevalenceFile(event: Event) {
             const input = event.target as HTMLInputElement;
             const file = input.files?.[0];
-            this.uploadError = "";
+            this.prevalenceError = "";
 
             if (!file) {
                 return;
@@ -161,7 +163,7 @@ export default defineComponent({
                 const prevalence = await this.parsePrevalenceFile(file);
                 this.calculatorStore.updateUploadedPrevalence(prevalence, file.name);
             } catch (error) {
-                this.uploadError = error instanceof Error ? error.message : "Unable to read the prevalence file.";
+                this.prevalenceError = error instanceof Error ? error.message : "Unable to read the prevalence file.";
                 input.value = "";
             }
         },
@@ -184,7 +186,7 @@ export default defineComponent({
         },
         clearPrevalenceFile() {
             this.calculatorStore.clearUploadedPrevalence();
-            this.uploadError = "";
+            this.prevalenceError = "";
 
             const input = document.getElementById("prevalence-data-upload") as HTMLInputElement | null;
             if (input) {
@@ -198,6 +200,7 @@ export default defineComponent({
             return `${import.meta.env.BASE_URL}${file_name}`;
         },
         async onChangeUseGlobalPrevalence() {
+            this.prevalenceError = "";
             if (
                 this.calculatorStore.useGlobalPrevalence &&
                 this.calculatorStore.globalPrevalence.length === 0
@@ -207,6 +210,11 @@ export default defineComponent({
                     await this.calculatorStore.loadGlobalPrevalence();
                 } catch (e) {
                     console.error(e);
+                    if (e instanceof TypeError) {
+                        this.prevalenceError = 'A network error occured while loading prevalence data.';
+                    } else {
+                        this.prevalenceError = 'An unknown error occured while loading prevalence data.';
+                    }
                 }
                 this.loadingGlobalPrevalence = false;
             }
