@@ -108,7 +108,13 @@
             </p>
         </div>
         <div class="lg:w-2/3 mx-auto">
-            <button @click="generateResults" class="btn-primary generate-button" :disabled="loadingGlobalPrevalence">Generate</button>
+            <button
+                @click="generateResults"
+                class="btn-primary generate-button"
+                :disabled="loadingGlobalPrevalence || Boolean(prevalenceError)"
+            >
+                Generate
+            </button>
         </div>
     </section>
 </template>
