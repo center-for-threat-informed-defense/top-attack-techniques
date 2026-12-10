@@ -30,6 +30,20 @@ describe("deriveTechniquesWithPrevalence", () => {
     assert.equal(baseTechniques[1].prevalence_score, originalSecondPrevalence);
   });
 
+  it("uses zero for missing actionability scores in the bundled techniques", () => {
+    const [firstTechnique, ...remainingTechniques] = techniques;
+    const technique = {
+      ...firstTechnique,
+      actionability_score: { ...firstTechnique.actionability_score, combined_score: undefined },
+    };
+    const derivedTechniques = deriveTechniquesWithPrevalence([technique, ...remainingTechniques], [
+      { Technique: technique.tid, Prevalence: 0.5 },
+    ]);
+
+    assert.equal(derivedTechniques[0].cumulative_score, technique.choke_point_score + 0.5);
+    assert.ok(derivedTechniques.every(({ cumulative_score }) => Number.isFinite(cumulative_score)));
+  });
+
   it("rejects duplicate uploaded technique IDs", () => {
     const baseTechniques = structuredClone(techniques.slice(0, 1));
     const techniqueId = baseTechniques[0].tid;

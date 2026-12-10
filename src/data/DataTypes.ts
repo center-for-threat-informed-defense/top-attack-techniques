@@ -51,7 +51,7 @@ export interface TechniqueScores {
   cloud_score: number;
   hardware_score: number;
   actionability_score: {
-    combined_score: number;
+    combined_score?: number | null;
     mitigation_score: number;
     detection_score: number;
   };

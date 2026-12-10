@@ -29,7 +29,7 @@ export function deriveTechniquesWithPrevalence(
       cumulative_score: calculateCumulativeScore({
         chokePointScore: technique.choke_point_score,
         prevalenceScore,
-        actionabilityScore: technique.actionability_score.combined_score,
+        actionabilityScore: technique.actionability_score?.combined_score,
       }),
     };
   });
