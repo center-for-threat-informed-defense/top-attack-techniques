@@ -43,11 +43,12 @@
                                 @change="onChangeUseGlobalPrevalence"
                                 input-id="use-global-prevalence-checkbox"
                                 binary
+                                :disabled="loadingGlobalPrevalence"
                             ></Checkbox>
                             <label
                                 for="use-global-prevalence-checkbox"
                             >
-                                Use Global Prevalence
+                                Use Global Prevalence <LoadingSpinner v-if="loadingGlobalPrevalence" size="16px"/>
                             </label>
                         </div>
                     </div>
@@ -83,7 +84,7 @@
                             type="file"
                             accept=".json,.xlsx,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
                             @change="selectPrevalenceFile"
-                            :disabled="calculatorStore.useGlobalPrevalence"
+                            :disabled="calculatorStore.useGlobalPrevalence || loadingGlobalPrevalence"
                         />
                         <p v-if="selectedPrevalenceFileName" class="mt-3 flex items-center">
                             Selected file: {{ selectedPrevalenceFileName }}
@@ -106,22 +107,29 @@
             </div>
         </div>
         <div class="lg:w-2/3 mx-auto">
-            <button @click="generateResults" class="btn-primary">Generate</button>
+            <button @click="generateResults" class="btn-primary generate-button" :disabled="loadingGlobalPrevalence">Generate</button>
         </div>
     </section>
 </template>
 
 <script lang="ts">
-import { defineComponent } from "vue";
+import { defineComponent, ref } from "vue";
 import { useCalculatorStore } from "../stores/calculator.store";
 import CalculatorFilters from "@/components/CalculatorFilters.vue";
 import CalculatorSystem from "@/components/CalculatorSystem.vue";
 import type { UploadedPrevalence } from "@/domain/importPrevalenceWorkbook";
 import { router } from "../router";
 import Checkbox from "primevue/checkbox";
+import LoadingSpinner from "@/components/LoadingSpinner.vue";
 
 export default defineComponent({
-    components: { CalculatorFilters, CalculatorSystem, Checkbox },
+    components: { CalculatorFilters, CalculatorSystem, Checkbox, LoadingSpinner },
+    setup() {
+        const loadingGlobalPrevalence = ref<boolean>(false);
+        return {
+            loadingGlobalPrevalence
+        };
+    },
     data() {
         return {
             calculatorStore: useCalculatorStore(),
@@ -194,7 +202,13 @@ export default defineComponent({
                 this.calculatorStore.useGlobalPrevalence &&
                 this.calculatorStore.globalPrevalence.length === 0
             ) {
-                await this.calculatorStore.loadGlobalPrevalence();
+                this.loadingGlobalPrevalence = true;
+                try {
+                    await this.calculatorStore.loadGlobalPrevalence();
+                } catch (e) {
+                    console.error(e);
+                }
+                this.loadingGlobalPrevalence = false;
             }
         }
     }
@@ -221,5 +235,10 @@ label[for="prevalence-data-upload"]:has(
     background-color: lightgrey;
     width: 1px;
     flex: 1;
+}
+
+.generate-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
 }
 </style>
