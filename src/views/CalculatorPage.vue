@@ -43,7 +43,7 @@
                                 @change="onChangeUseGlobalPrevalence"
                                 input-id="use-global-prevalence-checkbox"
                                 binary
-                                :disabled="loadingGlobalPrevalence"
+                                :disabled="loadingGlobalPrevalence || isParsingUpload"
                             ></Checkbox>
                             <label
                                 for="use-global-prevalence-checkbox"
@@ -84,7 +84,7 @@
                             type="file"
                             accept=".json,.xlsx,application/json,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
                             @change="selectPrevalenceFile"
-                            :disabled="calculatorStore.useGlobalPrevalence || loadingGlobalPrevalence"
+                            :disabled="calculatorStore.useGlobalPrevalence || loadingGlobalPrevalence || isParsingUpload"
                         />
                         <p v-if="selectedPrevalenceFileName" class="mt-3 flex items-center">
                             Selected file: {{ selectedPrevalenceFileName }}
@@ -93,6 +93,7 @@
                                 class="ml-2 text-ctid-blue hover:underline"
                                 aria-label="Remove uploaded prevalence file"
                                 title="Remove uploaded prevalence file"
+                                :disabled="isParsingUpload"
                                 @click="clearPrevalenceFile"
                             >
                                 <i class="pi pi-times flex items-center text-sm"></i>
@@ -111,7 +112,7 @@
             <button
                 @click="generateResults"
                 class="btn-primary generate-button"
-                :disabled="loadingGlobalPrevalence || Boolean(prevalenceError)"
+                :disabled="loadingGlobalPrevalence || isParsingUpload || Boolean(prevalenceError)"
             >
                 Generate
             </button>
@@ -133,9 +134,11 @@ export default defineComponent({
     components: { CalculatorFilters, CalculatorSystem, Checkbox, LoadingSpinner },
     setup() {
         const loadingGlobalPrevalence = ref<boolean>(false);
+        const isParsingUpload = ref(false);
         const prevalenceError = ref<string>("");
         return {
             loadingGlobalPrevalence,
+            isParsingUpload,
             prevalenceError
         };
     },
@@ -165,12 +168,15 @@ export default defineComponent({
                 return;
             }
 
+            this.isParsingUpload = true;
             try {
                 const prevalence = await this.parsePrevalenceFile(file);
                 this.calculatorStore.updateUploadedPrevalence(prevalence, file.name);
             } catch (error) {
                 this.prevalenceError = error instanceof Error ? error.message : "Unable to read the prevalence file.";
                 input.value = "";
+            } finally {
+                this.isParsingUpload = false;
             }
         },
         async parsePrevalenceFile(file: File): Promise<Array<UploadedPrevalence>> {
