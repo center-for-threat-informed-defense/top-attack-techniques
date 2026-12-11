@@ -260,5 +260,6 @@ label[for="prevalence-data-upload"]:has(
 .generate-button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+    @apply bg-ctid-navy;
 }
 </style>
