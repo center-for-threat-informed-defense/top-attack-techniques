@@ -48,7 +48,7 @@ jobs:
       - name: Type Check
         run: npm run type-check
       - name: Build
-        run: npm run build-only -- --base /top-attack-techniques/
+        run: npm run build-only -- --base "/$BRANCH_NAME/"
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
