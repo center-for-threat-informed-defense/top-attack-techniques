@@ -51,7 +51,7 @@ export interface TechniqueScores {
   cloud_score: number;
   hardware_score: number;
   actionability_score: {
-    combined_score: number;
+    combined_score?: number | null;
     mitigation_score: number;
     detection_score: number;
   };
@@ -65,4 +65,36 @@ export interface TechniqueCoverage {
   file_coverage: boolean;
   cloud_coverage: boolean;
   hardware_coverage: boolean;
+}
+
+export type DetectionProperty =
+  | "has_car"
+  | "has_es_siem"
+  | "has_sigma"
+  | "has_splunk";
+
+export type FilterKey = 
+    | "nist"
+    | "cis"
+    | "detection"
+    | "os";
+
+interface SystemScoreLabelValue {
+    label: string,
+    value: number
+}
+export interface SystemScore {
+    network: SystemScoreLabelValue,
+    process: SystemScoreLabelValue,
+    file: SystemScoreLabelValue,
+    cloud: SystemScoreLabelValue,
+    hardware: SystemScoreLabelValue
+}
+
+export type SystemScoreKey = keyof SystemScore
+
+export interface Methodology {
+    name: "Actionability" | "Choke Point" | "Prevalence",
+    description: string,
+    section: string
 }
