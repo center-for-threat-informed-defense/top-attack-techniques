@@ -36,11 +36,11 @@
     "eslint": "^10.17.0",
     "eslint-plugin-vue": "^10.13.0",
     "globals": "^17.15.0",
-    "npm-run-all2": "^6.1.2",
+    "npm-run-all2": "^9.1.0",
     "postcss": "^8.4.14",
     "tailwindcss": "^3.1.4",
     "typescript": "^6.0.3",
     "vite": "^8.2.2",
-    "vue-tsc": "^2.0.7"
+    "vue-tsc": "^3.4.2"
   }
 }
