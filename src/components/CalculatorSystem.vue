@@ -37,6 +37,7 @@
 import { defineComponent, ref } from "vue";
 import { type CalculatorStore, useCalculatorStore } from "../stores/calculator.store";
 import SelectButton from "primevue/selectbutton";
+import type { SystemScoreKey } from "@/data/DataTypes";
 
 type MonitoringType = keyof CalculatorStore["systemScoreObj"];
 
@@ -200,14 +201,16 @@ export default defineComponent({
         }
     },
     computed: {
+        monitoringTypes(): SystemScoreKey[] {
+            return Object.keys(
+                this.calculatorStore.systemScore,
+            ) as SystemScoreKey[];
+        },
         systemScores() {
             return this.calculatorStore.systemScore
         },
     },
     methods: {
-        saveNewScores() {
-            this.calculatorStore.updateSystemScores(this.systemScores)
-        },
         onClickMoreInfo(monitoringType: string) {
             if (this.openComponents.has(monitoringType)) {
                 this.openComponents.delete(monitoringType);
