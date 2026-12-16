@@ -1,4 +1,4 @@
-import ExcelJS from "exceljs";
+import { readSheet, SheetNotFoundError } from "read-excel-file/browser";
 
 export interface UploadedPrevalence {
   Technique: string;
@@ -12,33 +12,32 @@ export interface UploadedPrevalence {
 export async function importPrevalenceWorkbook(
   workbookData: ArrayBuffer,
 ): Promise<UploadedPrevalence[]> {
-  const workbook = new ExcelJS.Workbook();
-  await workbook.xlsx.load(workbookData as never);
+  const rows = await readSheet(workbookData, 1).catch((error: unknown) => {
+    if (error instanceof SheetNotFoundError) {
+      throw new Error("The workbook does not contain a worksheet.");
+    }
+    throw error;
+  });
 
-  const worksheet = workbook.worksheets[0];
-  if (!worksheet) {
-    throw new Error("The workbook does not contain a worksheet.");
-  }
-
-  const headerRow = worksheet.getRow(1);
+  const headerRow = rows[0] ?? [];
   const headers = new Map<string, number>();
-  for (let column = 1; column <= headerRow.cellCount; column += 1) {
-    headers.set(headerRow.getCell(column).text.trim(), column);
-  }
+  headerRow.forEach((cell, column) => {
+    headers.set(String(cell ?? "").trim(), column);
+  });
 
   const techniqueColumn = headers.get("Technique");
   const prevalenceColumn = headers.get("Prevalence");
-  if (!techniqueColumn || !prevalenceColumn) {
+  if (techniqueColumn === undefined || prevalenceColumn === undefined) {
     throw new Error(
       "The first worksheet must include Technique and Prevalence columns.",
     );
   }
 
   const importedPrevalence: UploadedPrevalence[] = [];
-  for (let rowNumber = 2; rowNumber <= worksheet.rowCount; rowNumber += 1) {
-    const row = worksheet.getRow(rowNumber);
-    const technique = row.getCell(techniqueColumn).text.trim();
-    const prevalenceText = row.getCell(prevalenceColumn).text.trim();
+  for (let rowIndex = 1; rowIndex < rows.length; rowIndex += 1) {
+    const row = rows[rowIndex];
+    const technique = String(row[techniqueColumn] ?? "").trim();
+    const prevalenceText = String(row[prevalenceColumn] ?? "").trim();
 
     if (!technique && !prevalenceText) {
       continue;
@@ -46,7 +45,7 @@ export async function importPrevalenceWorkbook(
 
     const prevalence = Number(prevalenceText);
     if (!technique || !Number.isFinite(prevalence)) {
-      throw new Error(`Invalid prevalence data in row ${rowNumber}.`);
+      throw new Error(`Invalid prevalence data in row ${rowIndex + 1}.`);
     }
 
     importedPrevalence.push({

@@ -1,34 +1,30 @@
-const ExcelJS = require("exceljs");
+const { readSheet } = require("read-excel-file/node");
 const fs = require("node:fs/promises");
 const { updateControlMetadata } = require("./update_control_metadata");
 const SOURCE_FILE = "src/data/Calculator.xlsx";
 const DESTINATION_FILE = "src/data/Techniques.json";
 
 (async function () {
-  const wb = new ExcelJS.Workbook();
   // initialize new list for techniques
   const techniques = [];
   const subtechniques = [];
   // read from techniques tab first to get the technique metadata (ID, name, etc.)
-  await wb.xlsx.readFile(SOURCE_FILE);
   console.log("Reading from Calculator spreadsheet...");
-  const techniqueList = wb.getWorksheet("techniques");
-  techniqueList.eachRow((r) => {
-    if (r.number > 1) {
+  const techniqueList = await readSheet(SOURCE_FILE, "techniques", { trim: false });
+  for (const row of techniqueList.slice(1)) {
+    if (row[0]) {
       const t = {
-        tid: r.getCell(1).value,
-        name: r.getCell(2).value,
-        description: r.getCell(3).value,
-        url: r.getCell(4).hyperlink
-          ? r.getCell(4).hyperlink
-          : r.getCell(4).value,
-        detection: r.getCell(9).value,
-        platforms: r.getCell(10).value.toString().split(", "),
-        data_sources: r.getCell(11).value
-          ? r.getCell(11).value.toString().split(", ")
+        tid: row[0],
+        name: row[1],
+        description: row[2]?.replace(/\r\n/g, "\n") ?? null,
+        url: row[3],
+        detection: row[8]?.replace(/\r\n/g, "\n") ?? null,
+        platforms: row[9].toString().split(", "),
+        data_sources: row[10]
+          ? row[10].toString().split(", ")
           : [],
-        is_subtechnique: Boolean(r.getCell(12).value),
-        supertechnique: r.getCell(13).value.trim() ? r.getCell(13).value : null,
+        is_subtechnique: Boolean(row[11]),
+        supertechnique: row[12]?.trim() ? row[12] : null,
         subtechniques: [],
         mitigations: [],
       };
@@ -37,50 +33,47 @@ const DESTINATION_FILE = "src/data/Techniques.json";
       }
       techniques.push(t);
     }
-  });
+  }
 
   console.log("Parsed technique metadata from Techniques tab ");
 
-  // // read from mitigations tab to get a list of all mitigations
+  // read from mitigations tab to get a list of all mitigations
   const mitigations = [];
-  const mitigationSheet = wb.getWorksheet("mitigations");
+  const mitigationSheet = await readSheet(SOURCE_FILE, "mitigations", { trim: false });
   console.log("Parsing mitigation objects... ");
-  mitigationSheet.eachRow((r) => {
-    if (r.number > 1) {
+  for (const row of mitigationSheet.slice(1)) {
+    if (row[0]) {
       const m = {
-        mid: r.getCell(1).value,
-        name: r.getCell(3).value,
-        description: r.getCell(4).value,
-        url: r.getCell(5).hyperlink,
+        mid: row[0],
+        name: row[2],
+        description: row[3],
+        // The workbook stores the destination URL as the cell text.
+        url: row[4] ?? undefined,
       };
       mitigations.push(m);
     }
-  });
+  }
   console.log("Parsing relationships... ");
   // read from relationships tab to assign mitigations to techniques
-  const relationshipSheet = wb.getWorksheet("relationships");
-  relationshipSheet.eachRow((r) => {
-    if (
-      r.number > 1 &&
-      r.getCell(1).value &&
-      r.getCell(1).value.charAt(0) === "M"
-    ) {
-      const mitigation = mitigations.find((m) => m.mid === r.getCell(1).value);
-      if (r.getCell(6).value.includes(".")) {
+  const relationshipSheet = await readSheet(SOURCE_FILE, "relationships", { trim: false });
+  for (const row of relationshipSheet.slice(1)) {
+    if (row[0]?.startsWith("M")) {
+      const mitigation = mitigations.find((m) => m.mid === row[0]);
+      if (row[5].includes(".")) {
         const subtechnique = subtechniques.find(
-          (t) => t.tid === r.getCell(6).value
+          (t) => t.tid === row[5]
         );
         if (subtechnique) {
           subtechnique.mitigations.push(mitigation);
         }
       } else {
-        const technique = techniques.find((t) => t.tid === r.getCell(6).value);
+        const technique = techniques.find((t) => t.tid === row[5]);
         if (technique) {
           technique.mitigations.push(mitigation);
         }
       }
     }
-  });
+  }
   console.log("Parsed relationships");
   // add subtechniques to techniques
   console.log("Parsing subtechniques...");
@@ -100,45 +93,43 @@ const DESTINATION_FILE = "src/data/Techniques.json";
   }
   console.log("Parsed subtechniques");
   // read from the methodology tab to add scores to the technique objects
-  const scoreList = wb.getWorksheet("Methodology");
-  scoreList.eachRow((r) => {
-    const id = r.getCell(3).value;
+  const scoreList = await readSheet(SOURCE_FILE, "Methodology", { trim: false });
+  for (const row of scoreList) {
+    const id = row[2];
     if (id) {
       const technique = techniques.find((t) => t.tid == id);
       if (technique && technique.tid) {
-        technique.cumulative_score = r.getCell("B").value.result;
+        // Preserve the previous JSON representation of empty or zero formula scores.
+        technique.cumulative_score = row[1] || undefined;
         technique.adjusted_score = technique.cumulative_score;
-        technique.has_car = !!r.getCell("N").value;
-        technique.has_sigma = !!r.getCell("O").value;
-        technique.has_es_siem = !!r.getCell("P").value;
-        technique.has_splunk = !!r.getCell("Q").value;
+        technique.has_car = !!row[13];
+        technique.has_sigma = !!row[14];
+        technique.has_es_siem = !!row[15];
+        technique.has_splunk = !!row[16];
 
-        technique.cis_controls = r.getCell("R").value
-          ? r
-              .getCell("R")
-              .value.toString()
-              .split(/\s*,\s*/)
+        technique.cis_controls = row[17]
+          ? row[17].toString().split(/\s*,\s*/)
           : [];
-        technique.nist_controls = r.getCell("T").value
-          ? r.getCell("T").value.toString().split(",")
+        technique.nist_controls = row[19]
+          ? row[19].toString().split(",")
           : [];
 
-        technique.process_coverage = !!parseInt(r.getCell(31).value.result);
-        technique.network_coverage = !!parseInt(r.getCell(33).value.result);
-        technique.file_coverage = !!parseInt(r.getCell(35).value.result);
-        technique.cloud_coverage = !!parseInt(r.getCell(37).value.result);
-        technique.hardware_coverage = !!parseInt(r.getCell(39).value.result);
+        technique.process_coverage = !!parseInt(row[30]);
+        technique.network_coverage = !!parseInt(row[32]);
+        technique.file_coverage = !!parseInt(row[34]);
+        technique.cloud_coverage = !!parseInt(row[36]);
+        technique.hardware_coverage = !!parseInt(row[38]);
 
         technique.actionability_score = {
-          combined_score: r.getCell(22).value.result,
-          mitigation_score: r.getCell(25).value,
-          detection_score: r.getCell(28).value,
+          combined_score: row[21] || undefined,
+          mitigation_score: row[24],
+          detection_score: row[27],
         };
-        technique.choke_point_score = r.getCell(8).value.result;
-        technique.prevalence_score = r.getCell(13).value;
+        technique.choke_point_score = row[7] || undefined;
+        technique.prevalence_score = row[12];
       }
     }
-  });
+  }
   console.log("Parsed scores from Methodology page");
   // export technique list to JSON
   const str = JSON.stringify(techniques, null, 4);
