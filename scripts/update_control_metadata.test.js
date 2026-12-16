@@ -1,4 +1,3 @@
-/* eslint-env es2021 */
 const assert = require("node:assert/strict");
 const test = require("node:test");
 const fs = require("node:fs/promises");

@@ -89,7 +89,6 @@ const cisControlNames: Record<string, string> = {
     "18": "Penetration Testing",
 };
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 const groupingMethods: Partial<Record<FilterGroup, (option: string) => string>> = {
     nist: (option) => {
         const family = option.slice(0, 2);
