@@ -5,8 +5,8 @@
 
             <div class="col-span-1 calculator-list">
                 <TopTenSidebar :ranked-list="rankedList" :activeItemId="activeItemId" :allowDelete="allowDelete"
-                    @set-active-index="(i) => activeItemId = i"
-                    @delete-technique="(i) => $emit('deleteTechnique', i)" />
+                    @set-active-index="(i: number) => activeItemId = i"
+                    @delete-technique="(i: number) => $emit('deleteTechnique', i)" />
                 <DownloadListButton :ranked-list="rankedList" />
             </div>
             <div class="col-span-2 h-full">

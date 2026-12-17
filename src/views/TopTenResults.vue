@@ -6,7 +6,7 @@
                 <SystemScoreSection />
             </div>
         </div>
-        <top-ten-wrapper :ranked-list="rankedList" :allowDelete="true" @delete-technique="(i) => deleteTechnique(i)" />
+        <top-ten-wrapper :ranked-list="rankedList" :allowDelete="true" @delete-technique="(i: number) => deleteTechnique(i)" />
     </div>
 </template>
 
