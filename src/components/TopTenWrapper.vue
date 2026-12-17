@@ -1,12 +1,12 @@
 <template>
     <div id="calculator" class="pb-20">
-        <div v-if="rankedList.length > 1"
+        <div v-if="rankedList.length > 0"
             class="lg:grid hidden grid-cols-3 gap-4 w-5/6 mx-auto calculator-box auto-rows-fr">
 
             <div class="col-span-1 calculator-list">
                 <TopTenSidebar :ranked-list="rankedList" :activeItemId="activeItemId" :allowDelete="allowDelete"
-                    @set-active-index="(i) => activeItemId = i"
-                    @delete-technique="(i) => $emit('deleteTechnique', i)" />
+                    @set-active-index="(i: number) => activeItemId = i"
+                    @delete-technique="(i: number) => $emit('deleteTechnique', i)" />
                 <DownloadListButton :ranked-list="rankedList" />
             </div>
             <div class="col-span-2 h-full">
@@ -26,11 +26,11 @@
             </div>
 
         </div>
-        <div v-if="rankedList.length > 1" class="w-5/6 mx-auto lg:hidden block">
+        <div v-if="rankedList.length > 0" class="w-5/6 mx-auto lg:hidden block">
             <TopTenAccordion :ranked-list="rankedList" :activeItemId="activeItemId" :allowDelete="allowDelete" />
             <DownloadListButton :ranked-list="rankedList" />
         </div>
-        <div v-if="rankedList.length <= 1" class="mx-auto italic w-max">
+        <div v-if="rankedList.length <= 0" class="mx-auto italic w-max">
             No techniques found for the given criteria.
         </div>
     </div>
@@ -77,7 +77,7 @@ export default defineComponent({
             this.activeItemId = index
         },
         download() {
-            downloadjs(JSON.stringify(this.rankedList.slice(0, 10)), "TopTenTechniques.json", JSON)
+            downloadjs(JSON.stringify(this.rankedList.slice(0, 10)), "TopTenTechniques.json", "application/json")
         },
     },
 });
