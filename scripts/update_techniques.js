@@ -94,7 +94,7 @@ const DESTINATION_FILE = "src/data/Techniques.json";
   console.log("Parsed subtechniques");
   // read from the methodology tab to add scores to the technique objects
   const scoreList = await readSheet(SOURCE_FILE, "Methodology", { trim: false });
-  for (const row of scoreList) {
+  for (const row of scoreList.slice(3)) {
     const id = row[2];
     if (id) {
       const technique = techniques.find((t) => t.tid == id);
@@ -102,31 +102,31 @@ const DESTINATION_FILE = "src/data/Techniques.json";
         // Preserve the previous JSON representation of empty or zero formula scores.
         technique.cumulative_score = row[1] || undefined;
         technique.adjusted_score = technique.cumulative_score;
-        technique.has_car = !!row[13];
-        technique.has_sigma = !!row[14];
-        technique.has_es_siem = !!row[15];
-        technique.has_splunk = !!row[16];
+        technique.has_sigma = !!row[17];
+        technique.has_es_siem = !!row[22];
+        technique.has_splunk = !!row[20];
 
-        technique.cis_controls = row[17]
-          ? row[17].toString().split(/\s*,\s*/)
+        technique.cis_controls = row[25]
+          ? row[25].toString().split(/\s*,\s*/)
           : [];
-        technique.nist_controls = row[19]
-          ? row[19].toString().split(",")
+        // Match the unpadded labels used by the NIST metadata.
+        technique.nist_controls = row[30]
+          ? row[30].toString().split(/\s*,\s*/).map((code) => code.trim().replace(/-0+(?=\d)/, "-"))
           : [];
 
-        technique.process_coverage = !!parseInt(row[30]);
-        technique.network_coverage = !!parseInt(row[32]);
-        technique.file_coverage = !!parseInt(row[34]);
-        technique.cloud_coverage = !!parseInt(row[36]);
-        technique.hardware_coverage = !!parseInt(row[38]);
+        technique.process_coverage = !!parseInt(row[45]);
+        technique.network_coverage = !!parseInt(row[47]);
+        technique.file_coverage = !!parseInt(row[49]);
+        technique.cloud_coverage = !!parseInt(row[51]);
+        technique.hardware_coverage = !!parseInt(row[53]);
 
         technique.actionability_score = {
-          combined_score: row[21] || undefined,
-          mitigation_score: row[24],
-          detection_score: row[27],
+          combined_score: row[36] || undefined,
+          mitigation_score: row[39],
+          detection_score: row[42],
         };
-        technique.choke_point_score = row[7] || undefined;
-        technique.prevalence_score = row[12];
+        technique.choke_point_score = row[11] || undefined;
+        technique.prevalence_score = row[16];
       }
     }
   }
