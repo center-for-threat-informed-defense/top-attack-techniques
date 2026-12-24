@@ -5,7 +5,7 @@ import type { UploadedPrevalence } from "@/domain/importPrevalenceWorkbook";
 
 export const useCalculatorStore = defineStore("calculator", {
   state: () => ({
-    currentAttackVersion: "14.1",
+    currentAttackVersion: "20.1",
     techniques: json as Array<Technique>,
     globalPrevalence: [] as UploadedPrevalence[],
     useGlobalPrevalence: false,

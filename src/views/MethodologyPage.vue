@@ -48,9 +48,9 @@ export default defineComponent({
     return {
       activeItemId: 0,
       methodologyList: [
-        { name: "Actionability", description: "The opportunity for a defender to detect or mitigate against each ATT&CK technique based on publicly available analytics and security controls", section: "ActionabilitySection" },
-        { name: "Choke Point", description: "A specific technique where many other techniques converge or diverge, and eliminating that specific technique would cause disruption to an adversary", section: "ChokePointSection" },
-        { name: "Prevalence", description: "The frequency of which an attacker uses a specific ATT&CK technique over a period of time", section: "PrevalenceSection" },
+        { name: "Actionability", description: "The opportunity for a defender to detect or mitigate against each ATT&CK technique based on publicly available analytics and security controls.", section: "ActionabilitySection" },
+        { name: "Choke Point", description: "A point at which eliminating a specific technique would cause disruption to an adversary.", section: "ChokePointSection" },
+        { name: "Prevalence", description: "The frequency of which an attacker uses a specific ATT&CK technique over a period of time.", section: "PrevalenceSection" },
       ] as Array<Methodology>
     };
   },
