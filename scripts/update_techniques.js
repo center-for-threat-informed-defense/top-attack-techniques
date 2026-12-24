@@ -125,7 +125,7 @@ const DESTINATION_FILE = "src/data/Techniques.json";
           mitigation_score: row[39],
           detection_score: row[42],
         };
-        technique.choke_point_score = row[11] || undefined;
+        technique.choke_point_score = row[11] ?? undefined;
         technique.prevalence_score = row[16];
       }
     }

@@ -1619,6 +1619,7 @@
             "mitigation_score": 0.127273,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -1684,6 +1685,7 @@
             "mitigation_score": 0.254545,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -1896,6 +1898,7 @@
             "mitigation_score": null,
             "detection_score": null
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -2076,6 +2079,7 @@
             "mitigation_score": 0.345455,
             "detection_score": 0.01
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -2900,6 +2904,7 @@
             "mitigation_score": 0.690909,
             "detection_score": 0.01
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -3114,6 +3119,7 @@
             "mitigation_score": null,
             "detection_score": null
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -3759,6 +3765,7 @@
             "mitigation_score": 0,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -3976,6 +3983,7 @@
             "mitigation_score": null,
             "detection_score": null
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -4673,6 +4681,7 @@
             "mitigation_score": 0,
             "detection_score": 0.02
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -4832,6 +4841,7 @@
             "mitigation_score": null,
             "detection_score": null
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -5132,6 +5142,7 @@
             "mitigation_score": 0.254545,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -5920,6 +5931,7 @@
             "mitigation_score": 0.4,
             "detection_score": 0.01
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -6271,6 +6283,7 @@
             "mitigation_score": 0.454545,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -6877,6 +6890,7 @@
             "mitigation_score": 0.309091,
             "detection_score": 0.03
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -7476,6 +7490,7 @@
             "mitigation_score": 0.163636,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -7541,6 +7556,7 @@
             "mitigation_score": 0.381818,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -7601,6 +7617,7 @@
             "mitigation_score": 0.290909,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -7652,6 +7669,7 @@
             "mitigation_score": 0.163636,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -7812,6 +7830,7 @@
             "mitigation_score": 0.163636,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -7856,6 +7875,7 @@
             "mitigation_score": 0,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -9953,6 +9973,7 @@
             "mitigation_score": 0.672727,
             "detection_score": 0.04
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -11073,6 +11094,7 @@
             "mitigation_score": 0,
             "detection_score": 0.01
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -11389,6 +11411,7 @@
             "mitigation_score": 0.290909,
             "detection_score": 0.11
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -11750,6 +11773,7 @@
             "mitigation_score": 0.309091,
             "detection_score": 0.02
         },
+        "choke_point_score": 0,
         "prevalence_score": 0.000282
     },
     {
@@ -12527,6 +12551,7 @@
             "mitigation_score": 0.018182,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -12662,6 +12687,7 @@
             "mitigation_score": 0.272727,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -13144,6 +13170,7 @@
             "mitigation_score": 0.363636,
             "detection_score": 0.02
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -13405,6 +13432,7 @@
             "mitigation_score": null,
             "detection_score": null
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -13793,6 +13821,7 @@
             "mitigation_score": 0.181818,
             "detection_score": 0.01
         },
+        "choke_point_score": 0,
         "prevalence_score": 0.000127
     },
     {
@@ -14893,6 +14922,7 @@
             "mitigation_score": 0.309091,
             "detection_score": 0.04
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -15627,6 +15657,7 @@
             "mitigation_score": 0.163636,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -16058,6 +16089,7 @@
             "mitigation_score": 0.254545,
             "detection_score": 0.02
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -16887,6 +16919,7 @@
             "mitigation_score": 0.309091,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -16955,6 +16988,7 @@
             "mitigation_score": 0.236364,
             "detection_score": 0.01
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -17019,6 +17053,7 @@
             "mitigation_score": 0.254545,
             "detection_score": 0.01
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -17083,6 +17118,7 @@
             "mitigation_score": 0.254545,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -17147,6 +17183,7 @@
             "mitigation_score": 0.254545,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -18038,6 +18075,7 @@
             "mitigation_score": 0.236364,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -18858,6 +18896,7 @@
             "mitigation_score": 0,
             "detection_score": 0.07
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -19108,6 +19147,7 @@
             "mitigation_score": 0,
             "detection_score": 0.01
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -19703,6 +19743,7 @@
             "mitigation_score": 0.709091,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -19785,6 +19826,7 @@
             "mitigation_score": 0.709091,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -19939,6 +19981,7 @@
             "mitigation_score": 0.127273,
             "detection_score": 0.18
         },
+        "choke_point_score": 0,
         "prevalence_score": 0.006042
     },
     {
@@ -19998,6 +20041,7 @@
             "mitigation_score": 0.127273,
             "detection_score": 0.02
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -20660,6 +20704,7 @@
             "mitigation_score": 0.327273,
             "detection_score": 0.1
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -20918,6 +20963,7 @@
             "mitigation_score": 0.327273,
             "detection_score": 0.08
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -21097,6 +21143,7 @@
             "mitigation_score": 0.545455,
             "detection_score": 0.01
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -21160,6 +21207,7 @@
             "mitigation_score": 0,
             "detection_score": 0.03
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -21224,6 +21272,7 @@
             "mitigation_score": 0,
             "detection_score": 0.03
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -22602,6 +22651,7 @@
             "mitigation_score": 0.272727,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -22679,6 +22729,7 @@
             "mitigation_score": 0.490909,
             "detection_score": 0.01
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -22865,6 +22916,7 @@
             "mitigation_score": 0,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -23122,6 +23174,7 @@
             "mitigation_score": 0.181818,
             "detection_score": 0.01
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -23307,6 +23360,7 @@
             "mitigation_score": 0.218182,
             "detection_score": 0.01
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -23371,6 +23425,7 @@
             "mitigation_score": 0.218182,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -23436,6 +23491,7 @@
             "mitigation_score": 0.218182,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -23500,6 +23556,7 @@
             "mitigation_score": 0.218182,
             "detection_score": 0.03
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -23887,6 +23944,7 @@
             "mitigation_score": 0.581818,
             "detection_score": 0.03
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -24110,6 +24168,7 @@
             "mitigation_score": 0,
             "detection_score": 0.01
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -24705,6 +24764,7 @@
             "mitigation_score": 0.072727,
             "detection_score": 0.08
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -25275,6 +25335,7 @@
             "mitigation_score": 0,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -25420,6 +25481,7 @@
             "mitigation_score": 0.454545,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -25522,6 +25584,7 @@
             "mitigation_score": 0.763636,
             "detection_score": 0.01
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -26473,6 +26536,7 @@
             "mitigation_score": 0.272727,
             "detection_score": 0.07
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -26638,6 +26702,7 @@
             "mitigation_score": 0,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -26712,6 +26777,7 @@
             "mitigation_score": 0.345455,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -26750,6 +26816,7 @@
             "mitigation_score": 0,
             "detection_score": 0.02
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -27152,6 +27219,7 @@
             "mitigation_score": 0.218182,
             "detection_score": 0.03
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -27685,6 +27753,7 @@
             "mitigation_score": 0.290909,
             "detection_score": 0.03
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -27957,6 +28026,7 @@
             "mitigation_score": 0.345455,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -28024,6 +28094,7 @@
             "mitigation_score": 0.163636,
             "detection_score": 0.02
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -28121,6 +28192,7 @@
             "mitigation_score": 0,
             "detection_score": 0.07
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -28871,6 +28943,7 @@
             "mitigation_score": null,
             "detection_score": null
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -29339,6 +29412,7 @@
             "mitigation_score": 0.109091,
             "detection_score": 0.17
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -29930,6 +30004,7 @@
             "mitigation_score": 0.127273,
             "detection_score": 0.07
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -30299,6 +30374,7 @@
             "mitigation_score": null,
             "detection_score": null
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -30668,6 +30744,7 @@
             "mitigation_score": 0.290909,
             "detection_score": 0.1
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -30858,6 +30935,7 @@
             "mitigation_score": 0,
             "detection_score": 0.07
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -31176,6 +31254,7 @@
             "mitigation_score": 0.054545,
             "detection_score": 0.07
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -31405,6 +31484,7 @@
             "mitigation_score": null,
             "detection_score": null
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -31914,6 +31994,7 @@
             "mitigation_score": 0.381818,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -32185,6 +32266,7 @@
             "mitigation_score": 0,
             "detection_score": 0.05
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -32251,6 +32333,7 @@
             "mitigation_score": null,
             "detection_score": null
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -32737,6 +32820,7 @@
             "mitigation_score": 0,
             "detection_score": 0.3
         },
+        "choke_point_score": 0,
         "prevalence_score": 1
     },
     {
@@ -33528,6 +33612,7 @@
             "mitigation_score": 0.381818,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -33581,6 +33666,7 @@
             "mitigation_score": 0,
             "detection_score": 0.1
         },
+        "choke_point_score": 0,
         "prevalence_score": 1
     },
     {
@@ -33755,6 +33841,7 @@
             "mitigation_score": 0,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -33793,6 +33880,7 @@
             "mitigation_score": 0,
             "detection_score": 0.02
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -34018,6 +34106,7 @@
             "mitigation_score": 0.272727,
             "detection_score": 1
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -34618,6 +34707,7 @@
             "mitigation_score": 0.127273,
             "detection_score": 0.22
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -35063,6 +35153,7 @@
             "mitigation_score": null,
             "detection_score": null
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -35121,6 +35212,7 @@
             "mitigation_score": null,
             "detection_score": null
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -35299,6 +35391,7 @@
             "mitigation_score": 0.672727,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0.000212
     },
     {
@@ -35387,6 +35480,7 @@
             "mitigation_score": 0.563636,
             "detection_score": 0.02
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -35496,6 +35590,7 @@
             "mitigation_score": 0.745455,
             "detection_score": 0.14
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -35787,6 +35882,7 @@
             "mitigation_score": 0.109091,
             "detection_score": 0.02
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -35933,6 +36029,7 @@
             "mitigation_score": 0,
             "detection_score": 0.02
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -36047,6 +36144,7 @@
             "mitigation_score": 0.218182,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -36100,6 +36198,7 @@
             "mitigation_score": 0,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -36158,6 +36257,7 @@
             "mitigation_score": 0,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -36197,6 +36297,7 @@
             "mitigation_score": 0,
             "detection_score": 0.06
         },
+        "choke_point_score": 0,
         "prevalence_score": 1
     },
     {
@@ -36552,6 +36653,7 @@
             "mitigation_score": 0.254545,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -36622,6 +36724,7 @@
             "mitigation_score": 0.436364,
             "detection_score": 0.59
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -37447,6 +37550,7 @@
             "mitigation_score": null,
             "detection_score": null
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -37499,6 +37603,7 @@
             "mitigation_score": null,
             "detection_score": null
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -37870,6 +37975,7 @@
             "mitigation_score": 0.381818,
             "detection_score": 0.01
         },
+        "choke_point_score": 0,
         "prevalence_score": 0.666332
     },
     {
@@ -39047,6 +39153,7 @@
             "mitigation_score": 0.309091,
             "detection_score": 0.01
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -39328,6 +39435,7 @@
             "mitigation_score": 0.454545,
             "detection_score": 0.03
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -40047,6 +40155,7 @@
             "mitigation_score": 0,
             "detection_score": 0.02
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -40408,6 +40517,7 @@
             "mitigation_score": 0,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -40491,6 +40601,7 @@
             "mitigation_score": 0,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -40617,6 +40728,7 @@
             "mitigation_score": 0,
             "detection_score": 0.02
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -40938,6 +41050,7 @@
             "mitigation_score": 0,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -41062,6 +41175,7 @@
             "mitigation_score": 0,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -41101,6 +41215,7 @@
             "mitigation_score": 0,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -41317,6 +41432,7 @@
             "mitigation_score": 0,
             "detection_score": 0.26
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -41403,6 +41519,7 @@
             "mitigation_score": 0,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -41724,6 +41841,7 @@
             "mitigation_score": 0,
             "detection_score": 0.02
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -42374,6 +42492,7 @@
             "mitigation_score": 0,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -42645,6 +42764,7 @@
             "mitigation_score": 0.036364,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -42684,6 +42804,7 @@
             "mitigation_score": 0,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -42726,6 +42847,7 @@
             "mitigation_score": 0.036364,
             "detection_score": 0.02
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -42768,6 +42890,7 @@
             "mitigation_score": 0.036364,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -42810,6 +42933,7 @@
             "mitigation_score": 0.036364,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -42994,6 +43118,7 @@
             "mitigation_score": 0,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -43033,6 +43158,7 @@
             "mitigation_score": 0,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -43075,6 +43201,7 @@
             "mitigation_score": 0,
             "detection_score": 0.06
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -43305,6 +43432,7 @@
             "mitigation_score": 0,
             "detection_score": 0.03
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -43344,6 +43472,7 @@
             "mitigation_score": 0,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -43527,6 +43656,7 @@
             "mitigation_score": 0,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -43577,6 +43707,7 @@
             "mitigation_score": 0,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -44010,6 +44141,7 @@
             "mitigation_score": 0,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -44049,6 +44181,7 @@
             "mitigation_score": 0,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -44088,6 +44221,7 @@
             "mitigation_score": 0,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -44127,6 +44261,7 @@
             "mitigation_score": 0,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -44166,6 +44301,7 @@
             "mitigation_score": 0,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -44236,6 +44372,7 @@
             "mitigation_score": 0,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -44275,6 +44412,7 @@
             "mitigation_score": 0,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -44314,6 +44452,7 @@
             "mitigation_score": 0,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -44502,6 +44641,7 @@
             "mitigation_score": 0.181818,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -44566,6 +44706,7 @@
             "mitigation_score": 0.254545,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -44668,6 +44809,7 @@
             "mitigation_score": null,
             "detection_score": null
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -44798,6 +44940,7 @@
             "mitigation_score": 0.581818,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -44888,6 +45031,7 @@
             "mitigation_score": 0.581818,
             "detection_score": 0.01
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -44972,6 +45116,7 @@
             "mitigation_score": 0,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -45004,6 +45149,7 @@
             "mitigation_score": 0,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -45295,6 +45441,7 @@
             "mitigation_score": 0.690909,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -45396,6 +45543,7 @@
             "mitigation_score": 0.690909,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -45951,6 +46099,7 @@
             "mitigation_score": 0.290909,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -46304,6 +46453,7 @@
             "mitigation_score": 0,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -46343,6 +46493,7 @@
             "mitigation_score": 0,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -46424,6 +46575,7 @@
             "mitigation_score": 0,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -46463,6 +46615,7 @@
             "mitigation_score": 0,
             "detection_score": 0
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -46792,6 +46945,7 @@
             "mitigation_score": null,
             "detection_score": null
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
@@ -47597,6 +47751,7 @@
             "mitigation_score": null,
             "detection_score": null
         },
+        "choke_point_score": 0,
         "prevalence_score": 0
     },
     {
