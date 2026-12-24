@@ -95,13 +95,13 @@
     <div>$${{ scoringBreadthImplementedEquation }}$$</div>
     <p>
         Where:
-        <ul>
-            <li>B represents breadth score.</li>
-            <li>$x_b$ and $x_a$ represent the number of unique other preceding and subsequent techniques, respectively.</li>
-            <li>$u_b$ and $u_a$ represent the utility functions for convergence and divergence, respectively.</li>
-            <li>$w_b$ and $w_a$ represent the weights assigned to convergence and divergence, each set to 0.5.</li>
-        </ul>
     </p>
+    <ul>
+        <li>B represents breadth score.</li>
+        <li>$x_b$ and $x_a$ represent the number of unique other preceding and subsequent techniques, respectively.</li>
+        <li>$u_b$ and $u_a$ represent the utility functions for convergence and divergence, respectively.</li>
+        <li>$w_b$ and $w_a$ represent the weights assigned to convergence and divergence, each set to 0.5.</li>
+    </ul>
 
     <h3>Framing the Analysis</h3>
     <p>To help limit the scope of techniques to review, the team first looked at MITRE ATT&CK Tactics that could
