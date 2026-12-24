@@ -22,7 +22,7 @@
             description="Browse top 10 lists created by our ATT&CK experts. These lists are tailored to threat area such as ransomware and are based on detailed analysis."
             :imgSrc="ListSvg" link="top-10-lists" linkText="View Top 10 Lists" />
           <section-item title="Methodology"
-            description="We calculate the Actionability, Choke Point, and Prevalence scores for each technique which are then weighted and combined to form the total technique score."
+            description="We calculate the component scores for each technique which are then weighted and combined to form the total technique score."
             :imgSrc="BookSvg" link="methodology" linkText="Read About It" />
           <section-item title="Help"
             description="Read the FAQ to answer any questions you might have about this site. Get step-by-step instructions about how to use the Top ATT&amp;CK Techniques Calculator."

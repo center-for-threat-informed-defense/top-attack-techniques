@@ -5,7 +5,7 @@ import type { UploadedPrevalence } from "@/domain/importPrevalenceWorkbook";
 
 export const useCalculatorStore = defineStore("calculator", {
   state: () => ({
-    currentAttackVersion: "14.1",
+    currentAttackVersion: "20.1",
     techniques: json as Array<Technique>,
     globalPrevalence: [] as UploadedPrevalence[],
     useGlobalPrevalence: false,
@@ -29,7 +29,6 @@ export const useCalculatorStore = defineStore("calculator", {
       detection: {
         label: "Detection Analytics",
         options: [
-          { id: "has_car", name: "CAR", value: false },
           { id: "has_es_siem", name: "Elastic Search SIEM", value: false },
           { id: "has_sigma", name: "Sigma", value: false },
           { id: "has_splunk", name: "Splunk", value: false },
@@ -51,7 +50,6 @@ export const useCalculatorStore = defineStore("calculator", {
       {
         id: "ransomware",
         name: "Ransomware",
-        description: "This is the Ransomware list",
         techniques: [
           "T1059",
           "T1078",
@@ -64,6 +62,22 @@ export const useCalculatorStore = defineStore("calculator", {
           "T1190",
           "T1489",
         ],
+      },
+      {
+        id: "insider_threat",
+        name: "Insider Threat",
+        techniques: [
+            "T1052.001",
+            "T1213.002",
+            "T1213",
+            "T1114",
+            "T1119",
+            "T1567.002",
+            "T1567",
+            "T1078.002",
+            "T1560.001",
+            "T1070.004"
+        ]
       },
       // {
       //   id: "sector",

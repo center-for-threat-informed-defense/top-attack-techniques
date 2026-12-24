@@ -4,22 +4,26 @@
     <p>This methodology allows us to see which techniques are actually being observed during cyber intrusions.
         With this knowledge, defenders can tailor their detection tools to look for those techniques that have
         the highest frequency and are the most current.</p>
-    <p>The prevalence methodology is populated with data from the <a
-            href="https://ctid.mitre.org/projects/sightings-ecosystem/"
-            target="_blank">Sightings Ecosystem</a>. Each Sighting represents one or more ATT&CK techniques used
-        by an adversary on (or to target) victim infrastructure.</p>
-    <p>There are a few limitations with our data that are important to understand. First, our data is limited to
+    <p>
+        The user is allowed to submit their own prevalence data (leveraging the provided template) or utilize the
+        global prevalence scores, which were populated with data from the Sightings Ecosystem. Each Sighting represents
+        one or more ATT&CK techniques used by an adversary on (or to target) victim infrastructure.
+    </p>
+    <p>If using the global prevalence scores, there are a few limitations with our data that are important to understand. First, our data is limited to
         the data that was shared with us by our contributors. This data is not all-inclusive and is not
         representative of all attacks around the world. Second, our data is scoped from 1 April, 2019 to 31
         July, 2021. Finally, our data is limited to how our contributors map data to ATT&CK. It is unclear if an
         increase in a certain technique means that it occurred more often or if it was detections simply
         improved.</p>
-    <p>When looking at our data, it is important to remember that defending against our most observed techniques
+    <p>When looking at this data, it is important to remember that defending against our most observed techniques
         will not protect you from all adversary activity. It will only protect you from the adversary activity
         most observed by Sightings contributors. Despite these barriers, the Sightings data has given great
         insights into techniques that are frequently used by adversaries and its inclusion in our Top ATT&CK
         Techniques methodologies is helps insert real-world data into our analysis.</p>
     <h3>Framing the Analysis</h3>
+    <p>
+        While a defender can utilize their own data, we wanted to include information on how we calculated the global prevalence scores.
+    </p>
     <p>For a technique that has attack times {$t_{0}, t_{1}, ... , t_{n} $}, we calculate the technique's
         un-normalized prevalence score as: ${{ prevalence1 }}$ where $ w $ is the time weighting function which
         assigns a weight (between zero and one) to an attack based on its proximity to the present time
@@ -54,7 +58,7 @@
         <img src="../assets/methodology/weighting-examples.png" class="md:w-2/3 mx-auto"
             alt="Examples of three weighting functions, demonstrating how changing the values for full, decline, and wmin can alter the weighting function. The smaller the distance between full and decline and the larger the distance between wwmin and 1, the steeper the slope of the weighting function becomes." />
     </div>
-    <h3>Normalizing Prevalence Scores</h3>
+    <h3>Normalizing Global Prevalence Scores</h3>
     <p>Since only a few techniques make up a large majority of all sightings, we need to be careful about
         accounting for these outliers when we put the prevalence scores on a zero-to-one scale.</p>
     <div class="my-4">

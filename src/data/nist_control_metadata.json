@@ -62,9 +62,6 @@
   "CA-7": {
     "name": "Continuous Monitoring"
   },
-  "CA-8": {
-    "name": "Penetration Testing"
-  },
   "CM-2": {
     "name": "Baseline Configuration"
   },
@@ -137,11 +134,8 @@
   "IA-12": {
     "name": "Identity Proofing"
   },
-  "IR-5": {
-    "name": "Incident Monitoring"
-  },
-  "MA-5": {
-    "name": "Maintenance Personnel"
+  "IA-13": {
+    "name": "Identity Providers and Authorization Servers"
   },
   "MP-7": {
     "name": "Media Use"
@@ -248,6 +242,9 @@
   "SC-31": {
     "name": "Covert Channel Analysis"
   },
+  "SC-32": {
+    "name": "System Partitioning"
+  },
   "SC-34": {
     "name": "Non-modifiable Executable Programs"
   },
@@ -319,9 +316,6 @@
   },
   "SR-5": {
     "name": "Acquisition Strategies, Tools, and Methods"
-  },
-  "SR-6": {
-    "name": "Supplier Assessments and Reviews"
   },
   "SR-11": {
     "name": "Component Authenticity"

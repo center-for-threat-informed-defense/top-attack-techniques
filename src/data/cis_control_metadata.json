@@ -1,24 +1,6 @@
 {
-  "1.1": {
-    "name": "Establish and Maintain Detailed Enterprise Asset Inventory"
-  },
-  "1.2": {
-    "name": "Address Unauthorized Assets"
-  },
-  "1.4": {
-    "name": "Use Dynamic Host Configuration Protocol (DHCP) Logging to Update Enterprise Asset Inventory"
-  },
-  "2.1": {
-    "name": "Establish and Maintain a Software Inventory"
-  },
-  "2.2": {
-    "name": "Ensure Authorized Software is Currently Supported"
-  },
   "2.3": {
     "name": "Address Unauthorized Software"
-  },
-  "2.4": {
-    "name": "Utilize Automated Software Inventory Tools"
   },
   "2.5": {
     "name": "Allowlist Authorized Software"
@@ -29,20 +11,20 @@
   "2.7": {
     "name": "Allowlist Authorized Scripts"
   },
-  "3.1": {
-    "name": "Establish and Maintain a Data Management Process"
-  },
-  "3.2": {
-    "name": "Establish and Maintain a Data Inventory"
-  },
   "3.3": {
     "name": "Configure Data Access Control Lists"
   },
   "3.4": {
     "name": "Enforce Data Retention"
   },
+  "3.5": {
+    "name": "Securely Dispose of Data"
+  },
   "3.6": {
     "name": "Encrypt Data on End-User Devices"
+  },
+  "3.9": {
+    "name": "Encrypt Data on Removable Media"
   },
   "3.10": {
     "name": "Encrypt Sensitive Data in Transit"
@@ -53,11 +35,11 @@
   "3.12": {
     "name": "Segment Data Processing and Storage Based on Sensitivity"
   },
-  "4.1": {
-    "name": "Establish and Maintain a Secure Configuration Process"
+  "3.13": {
+    "name": "Segment Data Processing and Storage Based on Sensitivity"
   },
-  "4.2": {
-    "name": "Establish and Maintain a Secure Configuration Process for Network Infrastructure"
+  "4.3": {
+    "name": "Configure Automatic Session Locking on Enterprise Assets"
   },
   "4.4": {
     "name": "Implement and Manage a Firewall on Servers"
@@ -80,8 +62,8 @@
   "4.10": {
     "name": "Enforce Automatic Device Lockout on Portable End-User Devices"
   },
-  "5.1": {
-    "name": "Establish and Maintain an Inventory of Accounts"
+  "4.11": {
+    "name": "Enforce Remote Wipe Capability on Portable End-User Devices"
   },
   "5.2": {
     "name": "Use Unique Passwords"
@@ -91,12 +73,6 @@
   },
   "5.4": {
     "name": "Restrict Administrator Privileges to Dedicated Administrator Accounts"
-  },
-  "5.5": {
-    "name": "Establish and Maintain an Inventory of Service Accounts"
-  },
-  "6.1": {
-    "name": "Establish an Access Granting Process"
   },
   "6.2": {
     "name": "Establish an Access Revoking Process"
@@ -113,47 +89,14 @@
   "6.8": {
     "name": "Centralize Access Control"
   },
-  "7.1": {
-    "name": "Establish and Maintain a Vulnerability Management Process"
-  },
-  "7.2": {
-    "name": "Establish and Maintain a Remediation Process"
-  },
   "7.3": {
     "name": "Perform Automated Operating System Patch Management"
   },
   "7.4": {
     "name": "Perform Automated Application Patch Management"
   },
-  "7.5": {
-    "name": "Perform Automated Vulnerability Scans of Internal Enterprise Assets"
-  },
-  "7.6": {
-    "name": "Perform Automated Vulnerability Scans of Externally-Exposed Enterprise Assets"
-  },
   "7.7": {
     "name": "Remediate Detected Vulnerabilities"
-  },
-  "8.1": {
-    "name": "Establish and Maintain an Audit Log Management Process"
-  },
-  "8.2": {
-    "name": "Collect Audit Logs"
-  },
-  "8.3": {
-    "name": "Ensure Adequate Audit Log Storage"
-  },
-  "8.5": {
-    "name": "Collect Detailed Audit Logs"
-  },
-  "8.9": {
-    "name": "Centralize Audit Logs"
-  },
-  "8.10": {
-    "name": "Retain Audit Logs"
-  },
-  "8.11": {
-    "name": "Conduct Audit Log Reviews"
   },
   "9.1": {
     "name": "Ensure Use of Only Fully Supported Browsers and Email Clients"
@@ -167,6 +110,9 @@
   "9.4": {
     "name": "Restrict Unnecessary or Unauthorized Browser and Email Client Extensions"
   },
+  "9.5": {
+    "name": "Implement DMARC"
+  },
   "9.6": {
     "name": "Block Unnecessary File Types"
   },
@@ -176,20 +122,17 @@
   "10.1": {
     "name": "Deploy and Maintain Anti-Malware Software"
   },
-  "10.2": {
-    "name": "Configure Automatic Anti-Malware Signature Updates"
-  },
   "10.3": {
     "name": "Disable Autorun and Autoplay for Removable Media"
+  },
+  "10.4": {
+    "name": "Configure Automatic Anti-Malware Scanning of Removable Media"
   },
   "10.5": {
     "name": "Enable Anti-Exploitation Features"
   },
   "10.7": {
     "name": "Use Behavior-Based Anti-Malware Software"
-  },
-  "11.1": {
-    "name": "Establish and Maintain a Data Recovery Process"
   },
   "11.2": {
     "name": "Perform Automated Backups"
@@ -200,14 +143,14 @@
   "11.4": {
     "name": "Establish and Maintain an Isolated Instance of Recovery Data"
   },
-  "11.5": {
-    "name": "Test Data Recovery"
-  },
   "12.1": {
     "name": "Ensure Network Infrastructure is Up-to-Date"
   },
   "12.2": {
     "name": "Establish and Maintain a Secure Network Architecture"
+  },
+  "12.3": {
+    "name": "Securely Manage Network Infrastructure"
   },
   "12.5": {
     "name": "Centralize Network Authentication, Authorization, and Auditing (AAA)"
@@ -221,11 +164,8 @@
   "12.8": {
     "name": "Establish and Maintain Dedicated Computing Resources for All Administrative Work"
   },
-  "13.2": {
-    "name": "Deploy a Host-Based Intrusion Detection Solution"
-  },
-  "13.3": {
-    "name": "Deploy a Network Intrusion Detection Solution"
+  "13.1": {
+    "name": "Centralize Security Event Alerting"
   },
   "13.4": {
     "name": "Perform Traffic Filtering Between Network Segments"
@@ -245,50 +185,23 @@
   "13.10": {
     "name": "Perform Application Layer Filtering"
   },
-  "14.1": {
-    "name": "Establish and Maintain a Security Awareness Program"
-  },
-  "14.2": {
-    "name": "Train Workforce Members to Recognize Social Engineering Attacks"
-  },
-  "14.3": {
-    "name": "Train Workforce Members on Authentication Best Practices"
-  },
-  "14.4": {
-    "name": "Train Workforce on Data Handling Best Practices"
-  },
-  "14.5": {
-    "name": "Train Workforce Members on Causes of Unintentional Data Exposure"
-  },
-  "14.6": {
-    "name": "Train Workforce Members on Recognizing and Reporting Security Incidents"
-  },
-  "14.9": {
-    "name": "Conduct Role-Specific Security Awareness and Skills Training"
-  },
   "15.7": {
     "name": "Securely Decommission Service Providers"
   },
   "16.1": {
     "name": "Establish and Maintain a Secure Application Development Process"
   },
-  "16.2": {
-    "name": "Establish and Maintain a Process to Accept and Address Software Vulnerabilities"
-  },
   "16.3": {
     "name": "Perform Root Cause Analysis on Security Vulnerabilities"
-  },
-  "16.4": {
-    "name": "Establish and Manage an Inventory of Third-Party Software Components"
   },
   "16.5": {
     "name": "Use Up-to-Date and Trusted Third-Party Software Components"
   },
+  "16.7": {
+    "name": "Use Standard Hardening Configuration Templates for Application Infrastructure"
+  },
   "16.8": {
     "name": "Separate Production and Non-Production Systems"
-  },
-  "16.9": {
-    "name": "Train Developers in Application Security Concepts and Secure Coding"
   },
   "16.10": {
     "name": "Apply Secure Design Principles in Application Architectures"
@@ -299,19 +212,7 @@
   "16.12": {
     "name": "Implement Code-Level Security Checks"
   },
-  "16.13": {
-    "name": "Conduct Application Penetration Testing"
-  },
-  "18.1": {
-    "name": "Establish and Maintain a Penetration Testing Program"
-  },
-  "18.2": {
-    "name": "Perform Periodic External Penetration Tests"
-  },
   "18.3": {
     "name": "Remediate Penetration Test Findings"
-  },
-  "18.5": {
-    "name": "Perform Periodic Internal Penetration Tests"
   }
 }

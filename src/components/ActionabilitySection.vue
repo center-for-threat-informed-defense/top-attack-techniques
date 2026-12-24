@@ -7,47 +7,64 @@
     <h3>Finding Actionability</h3>
     <p>We broke down actionability into two categories: detections and mitigations. </p>
     <p>For detections, we reviewed several publicly available analytic resources and mapped each of them to
-        ATT&CK. The repositories we used were <a href="https://car.mitre.org/" target="_blank">MITRE’s Cyber
-            Analytic Repository</a>, <a href="https://github.com/elastic/detection-rules" target="_blank">Elastic</a>,
+        ATT&CK. The repositories we used were <a href="https://github.com/elastic/detection-rules" target="_blank">Elastic</a>,
         <a href="https://github.com/SigmaHQ/sigma" target="_blank">Sigma HQ's
             rules</a>, and <a href="https://research.splunk.com/detections/" target="_blank">Splunk
             Detections</a>.
+        Additionally, we leveraged the Detection Coverage Calculator (DCC) from Summitting the Pyramid to evaluate
+        each detection's affiliated quality and assign it a quantitative score. With the DCC, detection quality is
+        split between robustness, which is how difficult a detection signal is for an adversary to evade or manipulate,
+        and precision, which is how well a detection signal distinguishes malicious behavior from benign activity.
+    </p>
+    <p>
+        At the time of scoring, the DCC was limited in scope for analyzing every detection found in the repositories.
+        To mitigate this, when we affiliated detection rules with their respective ATT&CK techniques, each detection
+        received a baseline score of 0.5. We then leveraged the DCC on all scorable detections and added that score to
+        the robustness and/or precision score. Since the DCC returns a value from 1 to 5, we affiliated a DCC score of
+        1 with 0.05 and a DCC score of 5 with 0.95. By giving each rule a baseline score of 0.5 for both robustness and
+        precision, we equivalently gave each detection a score of “3” per affiliation.
+    </p>
+    <p>
+        This benefits the rules that are scorable from the DCC without penalizing the rules for whom mappings don't yet
+        exist, and it also paves a way forward for us to ingest future rule scoring as the mappings are released instead
+        of only looking at the count of rules. It also still allowed us to split out robustness and precision score per
+        technique, again for future analysis.
+    </p>
+    <p>Finally, the overall detection scores were normalized on a scale of 0 to 1 with ceilings of 10.5.</p>
 
+    <p>
+        For mitigations, we leveraged mappings between ATT&CK techniques and CIS Controls and NIST SP 800-53 security
+        controls. Rather than solely looking at the number of controls mapped to each technique, we wanted to account for
+        differences in the breadth of coverage provided by those controls. By relying on raw control counts, each control
+        contributes equally to a technique's score, regardless of how many other techniques it mitigates. By weighting
+        controls based on their coverage, this allows us to account for the broader defensive value a control may provide,
+        as implementing a single control could help a defender mitigate multiple techniques.
     </p>
-    <p>For mitigations, we reviewed security controls from two publicly available repositories and mapped each
-        of them to ATT&CK. The repositories we used were <a href="https://www.cisecurity.org/controls"
-            target="_blank">CIS Critical Security Controls</a> and <a
-            href="https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final" target="_blank">NIST 800-53 Security
-            Controls</a>.
+    <p>
+        To do this, we calculated the number of unique techniques each control mitigates and initially leveraged the
+        framework-wide maximum to determine each control's respective weight. However, using the maximum allowed
+        exceptionally broad controls to influence the weights of all other controls within that framework. To mitigate
+        this, we established ceilings of 50 for CIS and 225 for NIST, both of which approximate the 95th percentile of
+        their respective control coverage distributions.
     </p>
-    <p>We then made a total count of all detections and mitigations available for each ATT&CK technique.
-        Techniques that have a greater number of detections and mitigations are weighted more heavily than those
-        with a lower number. If a technique has a limited number of ways to detect or protect against it, we
-        believe defending against those techniques will provide diminishing returns and more attention should be
-        placed elsewhere.</p>
-    <p>For instance, <a href="https://attack.mitre.org/techniques/T1014/" target="_blank">T1014: Rootkit</a> has
-        zero detections or mitigations in the repositories that we referenced.
-        Since rootkits are better identified by heuristics and forensics than analytics and security controls, a
-        disproportionate number of resources would need to be used to detect or prevent against them. Those
-        resources could be better allocated to defending against techniques that are more easily detected, but
-        just as dangerous.</p>
-    <p>There are a few limitations to this methodology. First, we did not search each repository to see if each
-        analytic or control was still valid or if there were duplicates. Second, we did not differentiate for
-        analytics that are similarly related. For instance, an analytic looking for Powershell executing an
-        encoded command and one for Powershell executing Mimikatz would both count for T1053 (command and
-        scripting interpreter). We tried to account for these limitations by setting upper bounds. After a
-        certain point, the value of each additional analytic and control does not provide the same value to the
-        defender. Because of this, any detections and controls over 100 and 55, respectively, do not change the
-        weighted list.</p>
-    <p>Finally, we recognize that for some, defending against rootkits, or other similarly stealthy techniques,
-        is just as, if not more, important than other techniques. We tried to account for this by allowing users
-        to choose which analytics and controls should be included in the weighted list.</p>
-    <div class="my-4">
-        <img src="../assets/methodology/figure1.png" class="md:w-1/2 mx-auto"
-            alt="Scatterplot mapping number of detections on the x axis and number of mitigations on the y axis. Each point represents a single technique. The majority of techniques are below 20 detections and under 30 mitigations, but there are about 20 outliers. " />
-    </div>
-    <p>You can see there are quite a few outliers, especially for detections. Keep in mind that there are known
-        to be duplicates, so there is likely some double counting.</p>
+    <p>
+        Each control received a weight between 0 and 1 based on the number of techniques it mitigates relative to its
+        respective ceiling (this reduces the influence of exceptionally broad controls while preserving differences in coverage).
+    </p>
+    <p>
+        Finally, the overall weighted mitigation scores were normalized on a scale of 0 to 1 using the maximum weighted
+        technique score within each respective framework.
+    </p>
+    <p>
+        There are a few limitations to this methodology. First, we did not search each repository to see if each analytic
+        or control was still valid or if there were duplicates. Second, we did not differentiate for analytics that are
+        similarly related. For instance, an analytic looking for Powershell executing an encoded command and one for Powershell
+        executing Mimikatz would both count for T1053 (command and scripting interpreter). We tried to account for these
+        limitations by setting upper bounds as well as leveraging the DCC for robustness and precision scoring. After a certain
+        point, the value of each additional analytic and control does not provide the same value to the defender. Because of this,
+        any detection weighted score over 10.5, CIS control over 50, or NIST control over 225 do not change the weighted list as
+        mentioned earlier and as further discussed in the subsequent section.
+    </p>
 
     <h3>Framing the Analysis</h3>
     <p>This approach is based on techniques for "Multiple-criteria decision-making."</p>
@@ -96,7 +113,6 @@
         <li>Prevent the weighting from changing when new data (potentially a very large outlier) gets added
         </li>
     </ul>
-    <p>For example scores, the cutoffs are 0 and 100 for detections, and 0 and 55 for mitigations.</p>
     <p>Examples of potential utility functions are illustrated below:</p>
     <div class="my-4">
         <img src="../assets/methodology/utility_examples.png" class="md:w-1/2 mx-auto"

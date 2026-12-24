@@ -11,7 +11,6 @@ export interface Technique
   nist_controls: Array<string>;
   platforms: Array<string>;
   data_sources: Array<string>;
-  has_car: boolean;
   has_sigma: boolean;
   has_es_siem: boolean;
   has_splunk: boolean;
@@ -68,7 +67,6 @@ export interface TechniqueCoverage {
 }
 
 export type DetectionProperty =
-  | "has_car"
   | "has_es_siem"
   | "has_sigma"
   | "has_splunk";
