@@ -50,7 +50,6 @@ export const useCalculatorStore = defineStore("calculator", {
       {
         id: "ransomware",
         name: "Ransomware",
-        description: "This is the Ransomware list",
         techniques: [
           "T1059",
           "T1078",
@@ -63,6 +62,22 @@ export const useCalculatorStore = defineStore("calculator", {
           "T1190",
           "T1489",
         ],
+      },
+      {
+        id: "insider_threat",
+        name: "Insider Threat",
+        techniques: [
+            "T1052.001",
+            "T1213.002",
+            "T1213",
+            "T1114",
+            "T1119",
+            "T1567.002",
+            "T1567",
+            "T1078.002",
+            "T1560.001",
+            "T1070.004"
+        ]
       },
       // {
       //   id: "sector",
