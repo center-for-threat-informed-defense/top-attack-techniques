@@ -29,7 +29,6 @@ export const useCalculatorStore = defineStore("calculator", {
       detection: {
         label: "Detection Analytics",
         options: [
-          { id: "has_car", name: "CAR", value: false },
           { id: "has_es_siem", name: "Elastic Search SIEM", value: false },
           { id: "has_sigma", name: "Sigma", value: false },
           { id: "has_splunk", name: "Splunk", value: false },
